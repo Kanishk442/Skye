@@ -1,331 +1,1075 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kanishk Tomar | AI/ML and Full-Stack Engineer</title>
-<meta name="description" content="AI/ML and full-stack engineer building AESA radar beamforming models and real-time web platforms. B.Tech CSE, VIT Bhopal. Intern at DRDO DEAL.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#060A14;--ink:#E8EEF9;--steel:#8FA0BA;--line:rgba(255,255,255,.09);--glass:rgba(255,255,255,.04);--c1:#38BDF8;--c2:#6366F1;--c3:#C084FC;--amber:#F5B042;--grad:linear-gradient(120deg,#38BDF8,#6366F1,#C084FC,#38BDF8)}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{font-family:"IBM Plex Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px;overflow-x:hidden}
-a{color:var(--c1);text-decoration:none}
-a:hover{text-decoration:underline}
-:focus-visible{outline:2px solid var(--c1);outline-offset:3px;border-radius:4px}
-h1,h2,h3{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;letter-spacing:-.01em;line-height:1.15}
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px;position:relative}
-.gt{background:var(--grad);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 8s linear infinite}
-@keyframes flow{to{background-position:300% 0}}
-/* live background */
-.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--bg)}
-.bg i{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(90px);opacity:.28;animation:drift 22s ease-in-out infinite alternate}
-.bg i:nth-child(1){background:#2563EB;top:-20vmax;left:-15vmax}
-.bg i:nth-child(2){background:#7C3AED;right:-20vmax;top:25vh;animation-duration:28s;animation-delay:-8s}
-.bg i:nth-child(3){background:#06B6D4;bottom:-25vmax;left:20vw;animation-duration:34s;animation-delay:-14s;opacity:.2}
-@keyframes drift{to{transform:translate(12vmax,8vmax) scale(1.15)}}
-.bg::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%);animation:grid 12s linear infinite}
-@keyframes grid{to{background-position:0 56px,56px 0}}
-#bar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--grad);background-size:300% 100%;animation:flow 6s linear infinite;transform-origin:0 50%;transform:scaleX(0);z-index:20}
-header{position:sticky;top:0;z-index:10;background:rgba(6,10,20,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
-.logo{font-family:"IBM Plex Sans Condensed",sans-serif;font-weight:700;font-size:18px;color:var(--ink)}
-nav{display:flex;gap:22px;font-size:14px}
-nav a{color:var(--steel);transition:color .2s}
-nav a:hover,nav a.on{color:var(--ink);text-decoration:none}
-.hero{padding:76px 0 72px;position:relative}
-#net{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;opacity:.55}
-.hero .wrap{z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-.hero h1{font-size:clamp(44px,7vw,78px);font-weight:700}
-.role{font-family:"IBM Plex Mono",monospace;font-size:19px;color:var(--c1);margin:14px 0 18px;min-height:30px}
-.role::after{content:"";display:inline-block;width:2px;height:1.1em;background:var(--c1);margin-left:3px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.lead{max-width:50ch;color:#B7C4D8;font-size:17px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{display:inline-block;padding:11px 22px;border-radius:8px;font-weight:500;font-size:15px;border:1px solid var(--line);color:var(--ink);transition:transform .2s,box-shadow .2s}
-button.btn{background:transparent;font:inherit;font-size:14px;padding:6px 14px;cursor:pointer}
-.btn.main{border:0;background:var(--grad);background-size:300% 100%;animation:flow 8s linear infinite;color:#fff}
-.btn:hover{text-decoration:none;transform:translateY(-2px);box-shadow:0 8px 28px rgba(99,102,241,.45)}
-.meta{margin-top:22px;font-size:14px;color:var(--steel);display:flex;flex-wrap:wrap;gap:6px 20px}
-.scope{opacity:.85;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:16px;backdrop-filter:blur(6px);box-shadow:0 0 60px rgba(56,189,248,.12)}
-.scope svg{width:100%;height:auto;display:block}
-.readout{display:flex;justify-content:space-between;font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--steel);margin-top:8px}
-.readout b{color:var(--ink);font-weight:500}
-/* marquee */
-.mq{border-block:1px solid var(--line);overflow:hidden;padding:14px 0;background:var(--glass);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.mq div{display:flex;gap:12px;width:max-content;animation:mq 34s linear infinite}
-.mq:hover div{animation-play-state:paused}
-.mq span{font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:var(--steel);padding:5px 14px;border:1px solid var(--line);border-radius:99px;white-space:nowrap}
-@keyframes mq{to{transform:translateX(-50%)}}
-section{padding:72px 0}
-section h2{font-size:34px;font-weight:700;margin-bottom:30px;display:inline-block}
-section h2::after{content:"";display:block;height:3px;width:44px;margin-top:8px;border-radius:2px;background:var(--grad);background-size:300% 100%;animation:flow 6s linear infinite;transition:width .8s .2s}
-.in h2::after,h2.in::after{width:100%}
-.item{display:grid;grid-template-columns:190px 1fr;gap:12px 32px;padding:26px 0;border-top:1px solid var(--line)}
-.item:first-of-type{border-top:0;padding-top:0}
-.when{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--steel);padding-top:4px}
-.item h3{font-size:23px;font-weight:600}
-.org{color:var(--steel);font-size:15px;margin:2px 0 12px}
-ul{padding-left:18px;max-width:72ch}
-li{margin-bottom:6px;color:#C3CFE0}
-li::marker{color:var(--c1)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;list-style:none;padding:0}
-.tags li{margin:0;font-family:"IBM Plex Mono",monospace;font-size:12.5px;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.22);color:#9ADCFB;padding:3px 9px;border-radius:5px}
-.links{display:flex;gap:18px;margin:2px 0 12px;font-size:14.5px;font-weight:500}
-.card{position:relative;border-radius:16px;padding:1px;background:var(--line);margin-bottom:22px}
-.card::before{content:"";position:absolute;inset:0;border-radius:16px;background:var(--grad);background-size:300% 100%;animation:flow 6s linear infinite;opacity:0;transition:opacity .3s}
-.card:hover::before{opacity:1}
-.card .item{position:relative;background:#0A101F;border-radius:15px;padding:28px;border:0;margin:0}
-.card .item:first-of-type{padding-top:28px}
-.viz{position:relative;border-radius:15px 15px 0 0;overflow:hidden;background:#080D1B;border-bottom:1px solid var(--line)}
-.viz svg{display:block;width:100%;height:auto}
-.viz text{font-family:"IBM Plex Mono",monospace;font-size:13px}
-.viz+.item{border-radius:0 0 15px 15px}
-.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px}
-.skills div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
-.skills dt{font-weight:600}
-.skills dd{color:#C3CFE0}
-.edu{display:grid;gap:14px}
-.edu>div{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:baseline;padding:20px 22px;background:var(--glass);border:1px solid var(--line);border-radius:14px}
-.edu h3{font-size:20px;font-weight:600}
-.edu .sc{font-family:"IBM Plex Sans Condensed",sans-serif;font-size:22px;white-space:nowrap}
-.edu p{color:#C3CFE0;font-size:15px}
-.edu span{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--steel);text-align:right}
-table{width:100%;border-collapse:collapse;background:var(--glass);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);font-size:15px}
-th{background:rgba(99,102,241,.14);font-weight:600}
-tr:last-child td{border-bottom:0}
-.cert{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 48px;list-style:none;padding:0;max-width:none}
-.cert li{padding:12px 0;border-top:1px solid var(--line);margin:0}
-.cert span{display:block;color:var(--steel);font-size:14px}
-.contact p{max-width:52ch;color:#B7C4D8;margin-bottom:20px}
-.contact .meta{font-size:15px}
-footer{padding:28px 0;font-size:13.5px;color:var(--steel);border-top:1px solid var(--line)}
-/* scroll reveal */
-.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
-.js .rv.in{opacity:1;transform:none}
-.js .rl{opacity:0;transform:translateX(-28px)}
-.js .rl.in{opacity:1;transform:none}
-@media(max-width:820px){
-.hero .wrap{grid-template-columns:1fr;gap:36px}
-.item{grid-template-columns:1fr}
-.skills,.cert{grid-template-columns:1fr}
-nav{gap:14px;font-size:13px}
-.logo{display:none}
-header .wrap{justify-content:center}
-}
-@media(max-width:480px){.skills div{grid-template-columns:1fr;gap:2px}.hero{padding-top:44px}.card .item{padding:20px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv,.js .rl{opacity:1;transform:none}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skye — Pure, Ad-Free Liquid-Glass Weather for Android</title>
+  <meta name="description" content="Irritated by ads even in your weather app? Meet Skye (com.kanishk.skye) — a native Kotlin & Jetpack Compose liquid-glass weather app with zero ads and zero trackers." />
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#060913',
+            midnight: '#0d1526',
+            skyeBlue: '#38bdf8',
+            indigoGlow: '#6366f1',
+            amberSun: '#fbbf24',
+          },
+          animation: {
+            'float-slow': 'floatSlow 14s ease-in-out infinite',
+            'float-reverse': 'floatReverse 18s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 8s ease-in-out infinite',
+            'shimmer': 'shimmer 3s linear infinite',
+          },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translate3d(0, 0, 0) scale(1)' },
+              '50%': { transform: 'translate3d(30px, -25px, 0) scale(1.06)' },
+            },
+            floatReverse: {
+              '0%, 100%': { transform: 'translate3d(0, 0, 0) scale(1)' },
+              '50%': { transform: 'translate3d(-35px, 25px, 0) scale(1.08)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.45' },
+              '50%': { opacity: '0.75' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '-200% 0' },
+              '100%': { backgroundPosition: '200% 0' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Base Obsidian Canvas */
+    body {
+      background-color: #060913;
+      background-image: 
+        radial-gradient(circle at 18% 0%, rgba(56, 189, 248, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 82% 12%, rgba(99, 102, 241, 0.09) 0%, transparent 48%),
+        linear-gradient(180deg, #060913 0%, #090e1d 45%, #0d1526 100%);
+      color: #f8fafc;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Core Liquid-Glass Material System */
+    .liquid-glass {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.025) 100%);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      border-left: 1px solid rgba(255, 255, 255, 0.13);
+      border-right: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: 
+        0 20px 50px -12px rgba(2, 6, 23, 0.72),
+        inset 0 1px 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .liquid-glass-elevated {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.095) 0%, rgba(255, 255, 255, 0.035) 100%);
+      backdrop-filter: blur(32px) saturate(180%);
+      -webkit-backdrop-filter: blur(32px) saturate(180%);
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      border-left: 1px solid rgba(255, 255, 255, 0.16);
+      border-right: 1px solid rgba(255, 255, 255, 0.07);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      box-shadow: 
+        0 30px 70px -15px rgba(0, 0, 0, 0.8),
+        inset 0 1px 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .liquid-glass-card {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(24px) saturate(150%);
+      -webkit-backdrop-filter: blur(24px) saturate(150%);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+      border-right: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: 0 16px 40px -10px rgba(3, 7, 18, 0.65);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, background 0.35s ease;
+    }
+
+    .liquid-glass-card:hover {
+      transform: translateY(-4px);
+      background: rgba(255, 255, 255, 0.06);
+      border-top-color: rgba(255, 255, 255, 0.24);
+      border-left-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Specular Pill Button */
+    .btn-liquid-primary {
+      background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
+      box-shadow: 
+        0 10px 30px -6px rgba(56, 189, 248, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-liquid-primary:hover {
+      transform: translateY(-2px) scale(1.015);
+      box-shadow: 
+        0 16px 38px -6px rgba(56, 189, 248, 0.6),
+        inset 0 1px 1px rgba(255, 255, 255, 0.6);
+    }
+
+    .btn-liquid-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+      border-right: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      transition: all 0.25s ease;
+    }
+
+    .btn-liquid-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
+    }
+
+    /* Gradient Text */
+    .text-gradient-sky {
+      background: linear-gradient(135deg, #ffffff 15%, #bae6fd 55%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Subtle noise grain overlay for realistic frosted glass feel */
+    .glass-noise::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.022;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060913;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+  </style>
 </head>
-<body>
-<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
-<div id="bar"></div>
-<header><div class="wrap">
-<a class="logo" href="#top">Kanishk Tomar</a>
-<nav aria-label="Primary"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
-</div></header>
+<body class="glass-noise selection:bg-sky-400/30 selection:text-sky-100">
 
-<main id="top">
-<div class="hero">
-<canvas id="net" aria-hidden="true"></canvas>
-<div class="wrap">
-<div>
-<h1 class="gt">Kanishk Tomar</h1>
-<p class="role" aria-label="AI/ML engineer and full-stack engineer"><span id="typed"></span></p>
-<p class="lead">I’m a software engineer who builds across AI/ML and full-stack. I train deep learning models for AESA radar beamforming at DRDO, and I ship real-time web platforms like CrashAlert and BloodConnect, from APIs and databases to live deployment.</p>
-<div class="cta"><a class="btn main" href="#projects">View projects</a><a class="btn" href="#contact">Get in touch</a></div>
-<div class="meta"><a target="_blank" rel="noopener noreferrer" href="https://github.com/Kanishk442">GitHub</a><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/kanishk-tomar-8602b728a/">LinkedIn</a></div>
-</div>
-<div class="scope" aria-hidden="true">
-<svg id="pat" viewBox="-110 -112 220 124">
-<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#38BDF8"/><stop offset="1" stop-color="#C084FC"/></linearGradient>
-<linearGradient id="sw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38BDF8" stop-opacity="0"/><stop offset="1" stop-color="#38BDF8"/></linearGradient></defs>
-<g fill="none" stroke="rgba(255,255,255,.12)" stroke-width=".6">
-<path d="M-100 0A100 100 0 0 1 100 0"/><path d="M-66 0A66 66 0 0 1 66 0"/><path d="M-33 0A33 33 0 0 1 33 0"/>
-<path d="M-100 0H100M0 0V-100M0 0L-70.7 -70.7M0 0L70.7 -70.7"/>
-</g>
-<path id="lobe" fill="rgba(56,189,248,.18)" stroke="url(#g)" stroke-width="1.5" stroke-linejoin="round"/>
-<line id="aim" x1="0" y1="0" x2="0" y2="-100" stroke="#F5B042" stroke-width="1.1" stroke-dasharray="3 3"/>
-<g id="els" fill="#E8EEF9"></g>
-</svg>
-<div class="readout"><span>Beamforming model</span><span><b id="ang">0°</b></span></div>
-</div>
-</div></div>
+  <!-- Ambient Atmospheric Orbs (Fixed Background Layer) -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none z-0" aria-hidden="true">
+    <!-- Sky Blue Orb -->
+    <div id="orb-primary" class="absolute -top-32 -left-24 w-[28rem] h-[28rem] sm:w-[38rem] sm:h-[38rem] rounded-full bg-sky-500/20 blur-[120px] animate-float-slow transition-colors duration-1000"></div>
+    <!-- Twilight Indigo Orb -->
+    <div id="orb-secondary" class="absolute top-1/3 -right-32 w-[26rem] h-[26rem] sm:w-[36rem] sm:h-[36rem] rounded-full bg-indigo-500/20 blur-[130px] animate-float-reverse transition-colors duration-1000"></div>
+    <!-- Warm Sun Amber Orb -->
+    <div id="orb-accent" class="absolute bottom-0 left-1/4 w-[24rem] h-[24rem] sm:w-[32rem] sm:h-[32rem] rounded-full bg-amber-400/10 blur-[120px] animate-pulse-glow transition-colors duration-1000"></div>
+  </div>
 
-<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+  <!-- Sticky Frosted Glass Navbar -->
+  <header class="sticky top-0 z-40 px-4 sm:px-6 pt-3 sm:pt-4">
+    <nav class="max-w-6xl mx-auto liquid-glass rounded-2xl sm:rounded-full px-4 sm:px-6 py-3 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-3 group focus:outline-none">
+        <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400/20 to-indigo-500/20 border border-white/20 flex items-center justify-center shadow-inner overflow-hidden">
+          <!-- Custom SVG Vector Weather Logo (Sun + Frosted Glass Cloud) -->
+          <svg class="w-7 h-7 transition-transform duration-500 group-hover:scale-110" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sunGrad" x1="16" y1="6" x2="28" y2="18" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FDE047"/>
+                <stop offset="1" stop-color="#F59E0B"/>
+              </linearGradient>
+              <linearGradient id="cloudGrad" x1="6" y1="14" x2="28" y2="30" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFFFFF" stop-opacity="0.95"/>
+                <stop offset="1" stop-color="#BAE6FD" stop-opacity="0.55"/>
+              </linearGradient>
+            </defs>
+            <!-- Radiant Sun -->
+            <circle cx="22" cy="13" r="6.5" fill="url(#sunGrad)"/>
+            <circle cx="22" cy="13" r="8.5" stroke="#FBBF24" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="2 2"/>
+            <!-- Frosted Glass Cloud -->
+            <path d="M11.5 28H24.5C27.5376 28 30 25.5376 30 22.5C30 19.631 27.8041 17.2747 25.0029 17.0224C24.1684 13.5624 21.053 11 17.3333 11C13.0625 11 9.57429 14.3774 9.40632 18.6061C7.46078 19.3497 6 21.2421 6 23.4667C6 25.9704 8.46243 28 11.5 28Z" fill="url(#cloudGrad)" stroke="white" stroke-opacity="0.65" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-bold text-lg tracking-tight text-white leading-none">Skye</span>
+          <span class="font-mono text-[10px] text-sky-300/80 tracking-wider mt-0.5">com.kanishk.skye</span>
+        </div>
+      </a>
 
-<section id="experience"><div class="wrap">
-<h2 class="rv">Experience</h2>
-<div class="item rv">
-<div class="when">May 2026 – Jun 2026</div>
-<div><h3>Software Development Intern</h3>
-<p class="org">DRDO, Defence Electronics Applications Laboratory (DEAL), Dehradun</p>
-<ul>
-<li>Engineered an AI-based digital beamforming pipeline for Active Electronically Scanned Array (AESA) radar systems using deep learning.</li>
-<li>Generated and preprocessed phased-array antenna datasets to train FCNN-based beamforming prediction models.</li>
-<li>Implemented, tested, and evaluated deep learning models for beamforming prediction, iterating on architecture based on validation results.</li>
-<li>Validated model outputs and documented experimental findings, collaborating closely with DRDO researchers.</li>
-</ul>
-<ul class="tags"><li>Python</li><li>TensorFlow</li><li>PyTorch</li><li>FCNN</li><li>NumPy</li><li>Deep Learning</li></ul></div>
-</div>
-<div class="item rv">
-<div class="when">May 2025 – Jun 2025</div>
-<div><h3>Summer Trainee, Software Defined Radio Group</h3>
-<p class="org">DRDO, Defence Electronics Applications Laboratory (DEAL), Dehradun</p>
-<ul>
-<li>Built CamLockBlocker, a location-based camera restriction system for securing sensitive zones.</li>
-<li>Implemented secure, location-aware software restrictions and ran functional system testing.</li>
-<li>Earned an “Excellent” performance appraisal for the training program.</li>
-</ul>
-<ul class="tags"><li>Python</li><li>Location-based APIs</li><li>System-level security</li></ul></div>
-</div>
-</div></section>
+      <!-- Desktop Section Links -->
+      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#why-skye" class="hover:text-white transition-colors">Why Skye</a>
+        <a href="#promo-film" class="hover:text-white transition-colors">Promo Film</a>
+        <a href="#features" class="hover:text-white transition-colors">Features</a>
+        <a href="#architecture" class="hover:text-white transition-colors">Architecture</a>
+        <a href="#download" class="hover:text-white transition-colors">Download</a>
+      </div>
 
-<section id="projects"><div class="wrap">
-<h2 class="rv">Projects</h2>
-<div class="card rv"><div class="viz" aria-hidden="true"><svg viewBox="0 0 600 150" preserveAspectRatio="xMidYMid slice"><defs><pattern id="gp1" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="rgba(255,255,255,.06)"/></pattern></defs><rect width="600" height="150" fill="url(#gp1)"/><g stroke="#38BDF8" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="4 5"><line x1="300" y1="75" x2="120" y2="38"><animate attributeName="stroke-dashoffset" from="0" to="-18" dur="1.2s" repeatCount="indefinite"/></line><line x1="300" y1="75" x2="200" y2="112"><animate attributeName="stroke-dashoffset" from="0" to="-18" dur="1.2s" repeatCount="indefinite"/></line><line x1="300" y1="75" x2="430" y2="32"><animate attributeName="stroke-dashoffset" from="0" to="-18" dur="1.2s" repeatCount="indefinite"/></line><line x1="300" y1="75" x2="510" y2="96"><animate attributeName="stroke-dashoffset" from="0" to="-18" dur="1.2s" repeatCount="indefinite"/></line></g><circle cx="300" cy="75" r="4" fill="none" stroke="#F5B042" stroke-width="1.5"><animate attributeName="r" from="4" to="105" dur="3s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" from=".9" to="0" dur="3s" begin="0s" repeatCount="indefinite"/></circle><circle cx="300" cy="75" r="4" fill="none" stroke="#F5B042" stroke-width="1.5"><animate attributeName="r" from="4" to="105" dur="3s" begin="1s" repeatCount="indefinite"/><animate attributeName="opacity" from=".9" to="0" dur="3s" begin="1s" repeatCount="indefinite"/></circle><circle cx="300" cy="75" r="4" fill="none" stroke="#F5B042" stroke-width="1.5"><animate attributeName="r" from="4" to="105" dur="3s" begin="2s" repeatCount="indefinite"/><animate attributeName="opacity" from=".9" to="0" dur="3s" begin="2s" repeatCount="indefinite"/></circle><circle cx="250" cy="50" r="2.5" fill="#C084FC"><animate attributeName="opacity" values=".2;1;.2" dur="2.4s" begin="0s" repeatCount="indefinite"/></circle><circle cx="345" cy="115" r="2.5" fill="#C084FC"><animate attributeName="opacity" values=".2;1;.2" dur="2.4s" begin="0.5s" repeatCount="indefinite"/></circle><circle cx="370" cy="55" r="2.5" fill="#C084FC"><animate attributeName="opacity" values=".2;1;.2" dur="2.4s" begin="1s" repeatCount="indefinite"/></circle><circle cx="235" cy="102" r="2.5" fill="#C084FC"><animate attributeName="opacity" values=".2;1;.2" dur="2.4s" begin="1.5s" repeatCount="indefinite"/></circle><circle cx="300" cy="20" r="2.5" fill="#C084FC"><animate attributeName="opacity" values=".2;1;.2" dur="2.4s" begin="0.8s" repeatCount="indefinite"/></circle><circle cx="120" cy="38" r="5" fill="none" stroke="#38BDF8" stroke-width="1.2"><animate attributeName="r" values="5;17" dur="3s" begin="0.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="3s" begin="0.6s" repeatCount="indefinite"/></circle><rect x="115" y="33" width="10" height="10" rx="2" fill="#38BDF8"/><path d="M120 35V41M117 38H123" stroke="#060A14" stroke-width="1.6"/><circle cx="200" cy="112" r="5" fill="none" stroke="#38BDF8" stroke-width="1.2"><animate attributeName="r" values="5;17" dur="3s" begin="1.0s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="3s" begin="1.0s" repeatCount="indefinite"/></circle><rect x="195" y="107" width="10" height="10" rx="2" fill="#38BDF8"/><path d="M200 109V115M197 112H203" stroke="#060A14" stroke-width="1.6"/><circle cx="430" cy="32" r="5" fill="none" stroke="#38BDF8" stroke-width="1.2"><animate attributeName="r" values="5;17" dur="3s" begin="1.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="3s" begin="1.4s" repeatCount="indefinite"/></circle><rect x="425" y="27" width="10" height="10" rx="2" fill="#38BDF8"/><path d="M430 29V35M427 32H433" stroke="#060A14" stroke-width="1.6"/><circle cx="510" cy="96" r="5" fill="none" stroke="#38BDF8" stroke-width="1.2"><animate attributeName="r" values="5;17" dur="3s" begin="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="3s" begin="1.8s" repeatCount="indefinite"/></circle><rect x="505" y="91" width="10" height="10" rx="2" fill="#38BDF8"/><path d="M510 93V99M507 96H513" stroke="#060A14" stroke-width="1.6"/><circle cx="300" cy="75" r="9" fill="#F5B042" fill-opacity=".25"/><circle cx="300" cy="75" r="5" fill="#F5B042"/><text x="18" y="26" fill="#F5B042">Crash detected</text><text x="582" y="140" text-anchor="end" fill="#9ADCFB">4 nearest hospitals alerted</text></svg></div>
-<div class="item">
-<div class="when">Oct 2026 – Present</div>
-<div><h3>CrashAlert</h3>
-<p class="org">Real-time crash detection and emergency response platform</p>
-<div class="links"><a target="_blank" rel="noopener noreferrer" href="https://crashalert-4iui.onrender.com/app">Live demo</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/Kanishk442/crashalert">GitHub</a></div>
-<ul>
-<li>Detects crashes from phone accelerometer data and instantly alerts nearby devices and the 4 nearest hospitals over Socket.IO and WebSockets.</li>
-<li>Hospital dispatch workflow: hospitals accept alerts, assign ambulances, and track each case from detection to arrival.</li>
-<li>Geolocation-based proximity matching that ranks the closest hospitals from live GPS coordinates.</li>
-<li>Admin and hospital dashboards with live event logs and an ambulance registry, backed by MongoDB and deployed on Render.</li>
-</ul>
-<ul class="tags"><li>JavaScript</li><li>Node.js</li><li>Socket.IO</li><li>WebSockets</li><li>React</li><li>MongoDB</li><li>Geolocation API</li><li>Render</li></ul></div>
-</div></div>
-<div class="card rv"><div class="viz" aria-hidden="true"><svg viewBox="0 0 600 150" preserveAspectRatio="xMidYMid slice"><defs><pattern id="gp2" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="rgba(255,255,255,.06)"/></pattern><linearGradient id="scn" x1="0" x2="1"><stop offset="0" stop-color="#FB7185" stop-opacity="0"/><stop offset="1" stop-color="#FB7185" stop-opacity=".4"/></linearGradient><path id="bt" d="M0 128H34L40 128L46 114L53 140L60 100L67 132L72 128H110" fill="none" stroke="#FB7185" stroke-width="1.6" stroke-linejoin="round"/></defs><rect width="600" height="150" fill="url(#gp2)"/><g><animateTransform attributeName="transform" type="translate" values="0 0;10 -8;0 0" dur="6s" repeatCount="indefinite"/><circle cx="90" cy="50" r="22" fill="rgba(251,113,133,.22)" stroke="#FB7185" stroke-width="1.2"/><circle cx="96" cy="46" r="8" fill="rgba(192,132,252,.45)"/></g><g><animateTransform attributeName="transform" type="translate" values="0 0;12 -7;0 0" dur="7s" repeatCount="indefinite"/><circle cx="170" cy="100" r="16" fill="rgba(251,113,133,.22)" stroke="#FB7185" stroke-width="1.2"/><circle cx="174" cy="97" r="6" fill="rgba(192,132,252,.45)"/></g><g><animateTransform attributeName="transform" type="translate" values="0 0;14 -6;0 0" dur="8s" repeatCount="indefinite"/><circle cx="260" cy="45" r="18" fill="rgba(251,113,133,.22)" stroke="#FB7185" stroke-width="1.2"/><circle cx="264" cy="41" r="7" fill="rgba(192,132,252,.45)"/></g><g><animateTransform attributeName="transform" type="translate" values="0 0;16 -5;0 0" dur="9s" repeatCount="indefinite"/><circle cx="350" cy="95" r="24" fill="rgba(251,113,133,.22)" stroke="#FB7185" stroke-width="1.2"/><circle cx="356" cy="90" r="9" fill="rgba(192,132,252,.45)"/><rect x="318" y="63" width="64" height="64" rx="3" fill="none" stroke="#38BDF8" stroke-width="1.3" stroke-dasharray="5 3" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.6;.68;.92;1" dur="5s" repeatCount="indefinite"/></rect><text x="318" y="57" fill="#38BDF8" opacity="0">WBC 0.87<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.6;.68;.92;1" dur="5s" repeatCount="indefinite"/></text></g><g><animateTransform attributeName="transform" type="translate" values="0 0;18 -4;0 0" dur="10s" repeatCount="indefinite"/><circle cx="450" cy="55" r="17" fill="rgba(251,113,133,.22)" stroke="#FB7185" stroke-width="1.2"/><circle cx="454" cy="52" r="6" fill="rgba(192,132,252,.45)"/></g><g><animateTransform attributeName="transform" type="translate" values="0 0;20 -3;0 0" dur="11s" repeatCount="indefinite"/><circle cx="530" cy="100" r="20" fill="rgba(251,113,133,.22)" stroke="#FB7185" stroke-width="1.2"/><circle cx="535" cy="96" r="8" fill="rgba(192,132,252,.45)"/></g><g><animateTransform attributeName="transform" type="translate" from="-80 0" to="600 0" dur="5s" repeatCount="indefinite"/><rect width="80" height="150" fill="url(#scn)"/><line x1="80" x2="80" y1="0" y2="150" stroke="#FB7185" stroke-width="1.4"/></g><g><animateTransform attributeName="transform" type="translate" from="0 0" to="-110 0" dur="2.2s" repeatCount="indefinite"/><use href="#bt" x="0"/><use href="#bt" x="110"/><use href="#bt" x="220"/><use href="#bt" x="330"/><use href="#bt" x="440"/><use href="#bt" x="550"/><use href="#bt" x="660"/><use href="#bt" x="770"/></g><text x="18" y="26" fill="#FB7185">Scanning blood smear</text><text x="582" y="26" text-anchor="end" fill="#9ADCFB">Up to 87% accuracy</text></svg></div>
-<div class="item">
-<div class="when">Jan 2025 – Apr 2025</div>
-<div><h3>BloodConnect</h3>
-<p class="org">AI-powered blood donation and disease detection platform</p>
-<div class="links"><a target="_blank" rel="noopener noreferrer" href="https://project-bloodconnect.onrender.com">Live demo</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/Kanishk442/Project-BloodConnect">GitHub</a></div>
-<ul>
-<li>Full-stack healthcare platform that combines AI disease detection with blood donor and hospital management.</li>
-<li>TensorFlow CNN models (MobileNetV2) for WBC classification and malaria, leukemia, and sickle cell detection, with up to 87% accuracy.</li>
-<li>Secure Flask REST APIs with JWT authentication, role-based access control, appointment scheduling, and real-time health alerts.</li>
-<li>MySQL-backed responsive dashboards for blood inventory and AI-generated diagnostic reports.</li>
-</ul>
-<ul class="tags"><li>Python</li><li>Flask</li><li>TensorFlow</li><li>CNN</li><li>MobileNetV2</li><li>MySQL</li><li>JavaScript</li></ul></div>
-</div></div>
-</div></section>
+      <!-- CTA & Mobile Toggle -->
+      <div class="flex items-center gap-2.5">
+        <a href="#download" class="btn-liquid-primary text-slate-950 font-display font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-full flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
+          </svg>
+          <span>Download APK</span>
+        </a>
+        <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="md:hidden p-2.5 rounded-xl btn-liquid-secondary text-slate-200">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
 
-<section id="skills"><div class="wrap">
-<h2 class="rv">Skills</h2>
-<dl class="skills">
-<div class="rv"><dt>Languages</dt><dd>C++, Python, Java, JavaScript</dd></div>
-<div class="rv" style="--d:.08s"><dt>AI/ML</dt><dd>TensorFlow, PyTorch, CNN, FCNN, Scikit-learn, Physics-Informed Neural Networks</dd></div>
-<div class="rv"><dt>Web</dt><dd>HTML, CSS, React, Node.js, Flask, REST APIs, WebSockets, Socket.IO</dd></div>
-<div class="rv" style="--d:.08s"><dt>Database</dt><dd>MySQL, MongoDB</dd></div>
-<div class="rv"><dt>Cloud and tools</dt><dd>AWS, Render, Git, GitHub</dd></div>
-<div class="rv" style="--d:.08s"><dt>Core CS</dt><dd>Data structures and algorithms, OOP, DBMS, operating systems, computer networks</dd></div>
-<div class="rv"><dt>Domain</dt><dd>Digital beamforming for AESA radar, real-time systems, machine learning, deep learning</dd></div>
-</dl>
-</div></section>
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden max-w-6xl mx-auto mt-2 liquid-glass-elevated rounded-2xl p-4 flex flex-col gap-2 text-sm font-medium text-slate-200">
+      <a href="#why-skye" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/10 transition-colors">Why Skye</a>
+      <a href="#promo-film" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/10 transition-colors">Promo Film</a>
+      <a href="#features" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/10 transition-colors">Features</a>
+      <a href="#architecture" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/10 transition-colors">Architecture</a>
+      <a href="#download" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/10 transition-colors text-sky-300 font-semibold">Download APK (v1.0)</a>
+    </div>
+  </header>
 
-<section id="education"><div class="wrap">
-<h2 class="rv">Education</h2>
-<div class="edu">
-<div class="rv"><h3>B.Tech, Computer Science and Engineering</h3><b class="sc gt">8.61 CGPA</b><p>Vellore Institute of Technology, Bhopal</p><span>2023 – Present</span></div>
-<div class="rv" style="--d:.08s"><h3>Class XII (CBSE)</h3><b class="sc gt">87%</b><p>Doon International School</p><span>2023</span></div>
-<div class="rv" style="--d:.16s"><h3>Class X (CBSE)</h3><b class="sc gt">93%</b><p>Doon International School</p><span>2021</span></div>
-</div>
-<h2 class="rv" style="margin-top:48px">Certifications</h2>
-<ul class="cert">
-<li class="rv">Machine Learning <span>NPTEL, Elite certificate</span></li>
-<li class="rv" style="--d:.08s">Marketing Analytics <span>NPTEL, 98%, top 5% of cohort</span></li>
-<li class="rv">Meta Full Stack Development <span>Coursera</span></li>
-<li class="rv" style="--d:.08s">Google IT Support Certificate <span>Coursera</span></li>
-</ul>
-</div></section>
+  <main class="relative z-10">
+    <!-- 1. HERO SECTION -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-20 pb-20 sm:pb-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        
+        <!-- Left Copy Column -->
+        <div class="lg:col-span-7 space-y-7 text-center lg:text-left">
+          <!-- Top Pill Badge -->
+          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full liquid-glass text-xs sm:text-sm font-medium text-sky-200">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+            </span>
+            <span>100% Ad-Free &bull; Native Kotlin &amp; Jetpack Compose</span>
+          </div>
 
-<section id="contact" class="contact"><div class="wrap">
-<h2 class="rv">Contact</h2>
-<p class="rv">Open to AI/ML, radar signal processing, and full-stack engineering roles across India.</p>
-<div class="meta rv">
-<a href="mailto:kanishktomar17@gmail.com">kanishktomar17@gmail.com</a>
-<button class="btn cp" id="cp" type="button">Copy email</button>
-<a href="tel:+918859705204">+91 88597 05204</a>
-<a target="_blank" rel="noopener noreferrer" href="https://github.com/Kanishk442">github.com/Kanishk442</a>
-<a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/kanishk-tomar-8602b728a/">LinkedIn</a>
-</div>
-</div></section>
-</main>
-<footer><div class="wrap">© 2026 Kanishk Tomar</div></footer>
+          <!-- Bold Headline -->
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.5rem] tracking-tight leading-[1.08] text-gradient-sky">
+            Irritated by ads — even in your weather app?
+          </h1>
 
-<script>
-(function(){
-document.documentElement.classList.add('js');
-var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* scroll reveal + progress + active nav */
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
-document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
-var bar=document.getElementById('bar'),links=[].slice.call(document.querySelectorAll('nav a'));
-var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
-function onScroll(){
-var h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
-bar.style.transform='scaleX('+p+')';
-var cur=-1;secs.forEach(function(s,i){if(s.getBoundingClientRect().top<window.innerHeight*.4)cur=i;});
-links.forEach(function(a,i){a.classList.toggle('on',i===cur);});
-}
-addEventListener('scroll',onScroll,{passive:true});onScroll();
-if(RM)document.querySelectorAll('.viz svg').forEach(function(v){if(v.pauseAnimations)v.pauseAnimations();});
-var cp=document.getElementById('cp');
-if(cp)cp.addEventListener('click',function(){var m='kanishktomar17@gmail.com';
-function ok(){cp.textContent='Copied';setTimeout(function(){cp.textContent='Copy email';},1800);}
-if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(m).then(ok,function(){prompt('Copy email',m);});}
-else{prompt('Copy email',m);}});
-/* skills marquee */
-var sk=['Python','TensorFlow','PyTorch','React','Node.js','Socket.IO','WebSockets','MongoDB','MySQL','Flask','C++','Java','JavaScript','AWS','Scikit-learn','Beamforming','REST APIs','Git'];
-var mq=document.getElementById('mq');mq.innerHTML=sk.concat(sk).map(function(s){return '<span>'+s+'</span>';}).join('');
-/* typed roles */
-var typed=document.getElementById('typed'),roles=['AI/ML engineer','Full-stack engineer'];
-if(RM){typed.textContent=roles[0]+' and '+roles[1].toLowerCase();}
-else{var ri=0,ci=0,del=false;(function type(){
-var w=roles[ri];ci+=del?-1:1;typed.textContent=w.slice(0,ci);
-var t=del?35:70;
-if(!del&&ci===w.length){del=true;t=1400;}
-else if(del&&ci===0){del=false;ri=(ri+1)%roles.length;t=300;}
-setTimeout(type,t);})();}
-/* phased array */
-var N=8,R=100,lobe=document.getElementById('lobe'),aim=document.getElementById('aim'),ang=document.getElementById('ang'),els=document.getElementById('els');
-for(var i=0;i<N;i++){var x=(i-(N-1)/2)*9;els.insertAdjacentHTML('beforeend','<rect x="'+(x-2.5)+'" y="2" width="5" height="7" rx="1"/>');}
-function af(t,t0){var p=Math.PI*(Math.sin(t)-Math.sin(t0)),d=Math.sin(p/2);return Math.abs(d)<1e-6?1:Math.abs(Math.sin(N*p/2)/(N*d));}
-function draw(deg){
-var t0=deg*Math.PI/180,pts=[];
-for(var a=-90;a<=90;a+=1){var t=a*Math.PI/180,r=R*(0.06+0.94*af(t,t0));pts.push((r*Math.sin(t)).toFixed(1)+' '+(-r*Math.cos(t)).toFixed(1));}
-lobe.setAttribute('d','M0 0L'+pts.join('L')+'Z');
-var ax=R*Math.sin(t0),ay=-R*Math.cos(t0);
-aim.setAttribute('x2',ax.toFixed(1));aim.setAttribute('y2',ay.toFixed(1));
-ang.textContent=(deg>0?'+':'')+Math.round(deg)+'°';
-}
-if(RM){draw(18);}
-else{var s=null;(function tick(ts){if(!s)s=ts;draw(26*Math.sin((ts-s)/2800));requestAnimationFrame(tick);})(0);}
-/* hero particle network */
-var cv=document.getElementById('net'),cx=cv.getContext('2d'),P=[],W,H,dpr=Math.min(devicePixelRatio||1,2),mx=-999,my=-999;
-function size(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
-var n=Math.round(W*H/16000);P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35});}
-size();addEventListener('resize',size);
-cv.parentNode.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;});
-function net(){
-cx.clearRect(0,0,W,H);
-for(var i=0;i<P.length;i++){var a=P[i];if(!RM){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;}
-cx.fillStyle='rgba(120,200,255,.8)';cx.beginPath();cx.arc(a.x,a.y,1.5,0,6.283);cx.fill();
-for(var j=i+1;j<P.length;j++){var b=P[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;
-if(d<14400){cx.strokeStyle='rgba(99,140,255,'+(0.5*(1-d/14400))+')';cx.lineWidth=.7;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke();}}
-var mdx=a.x-mx,mdy=a.y-my,md=mdx*mdx+mdy*mdy;
-if(md<22500){cx.strokeStyle='rgba(192,132,252,'+(0.7*(1-md/22500))+')';cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(mx,my);cx.stroke();}}
-if(!RM)requestAnimationFrame(net);
-}
-net();
-})();
-</script>
+          <!-- Subheadline Pitch -->
+          <p class="text-base sm:text-lg text-slate-300/90 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            Just checking the temperature shouldn't feel like dodging pop-ups, banner clutter, and trackers. Meet <strong class="text-white font-semibold">Skye</strong> — a pure, liquid-glass Android weather experience built in Kotlin.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
+            <a href="Skye.apk" download="Skye.apk" onclick="handleApkClick(event)" class="btn-liquid-primary text-slate-950 font-display font-bold text-sm sm:text-base px-6 sm:px-7 py-3.5 rounded-2xl flex items-center gap-2.5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
+              </svg>
+              <span>Download Skye APK (v1.0)</span>
+            </a>
+
+            <a href="#promo-film" class="btn-liquid-secondary text-white font-display font-semibold text-sm sm:text-base px-6 py-3.5 rounded-2xl flex items-center gap-2.5">
+              <svg class="w-5 h-5 text-sky-400" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+              <span>Watch Promo</span>
+            </a>
+
+            <a href="https://github.com/Kanishk442" target="_blank" rel="noopener noreferrer" class="btn-liquid-secondary text-slate-300 hover:text-white font-medium text-sm px-4 py-3.5 rounded-2xl flex items-center gap-2" title="View Kanishk442 on GitHub">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+              </svg>
+              <span class="hidden sm:inline">GitHub</span>
+            </a>
+          </div>
+
+          <!-- Quick Trust Telemetry Strip -->
+          <div class="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs text-slate-400 font-medium">
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+              <span>0 Banner / Interstitial Ads</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
+              <span>Jetpack Glance Widgets</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              <span>Offline DataStore Cache</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Live Weather Preview Card (Mobile Screen Simulator) -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <!-- Interactive Weather Mood Switcher Pills -->
+          <div class="liquid-glass rounded-full p-1.5 mb-5 flex items-center gap-1 shadow-xl" role="tablist" aria-label="Weather State Preview Switcher">
+            <button onclick="setWeatherMood('clear')" id="mood-btn-clear" class="mood-tab px-3.5 py-1.5 rounded-full text-xs font-display font-semibold transition-all bg-white/15 text-white shadow-sm">
+              Clear Sky
+            </button>
+            <button onclick="setWeatherMood('cloudy')" id="mood-btn-cloudy" class="mood-tab px-3.5 py-1.5 rounded-full text-xs font-display font-semibold transition-all text-slate-400 hover:text-white">
+              Cloudy
+            </button>
+            <button onclick="setWeatherMood('rain')" id="mood-btn-rain" class="mood-tab px-3.5 py-1.5 rounded-full text-xs font-display font-semibold transition-all text-slate-400 hover:text-white">
+              Rain
+            </button>
+            <button onclick="setWeatherMood('night')" id="mood-btn-night" class="mood-tab px-3.5 py-1.5 rounded-full text-xs font-display font-semibold transition-all text-slate-400 hover:text-white">
+              Night
+            </button>
+          </div>
+
+          <!-- Liquid-Glass Android Device Preview Frame -->
+          <div id="phone-simulator" class="relative w-full max-w-[360px] rounded-[2.6rem] p-3 liquid-glass-elevated transition-all duration-700">
+            <!-- Dynamic Inner Weather Screen -->
+            <div id="phone-screen" class="relative rounded-[2.1rem] overflow-hidden p-5 transition-all duration-700 bg-gradient-to-b from-sky-500/25 via-indigo-950/60 to-[#070b16] border border-white/15">
+              
+              <!-- Android Status Bar -->
+              <div class="flex items-center justify-between text-[11px] font-medium text-white/80 mb-5 px-1">
+                <span>9:41</span>
+                <div class="w-16 h-4 rounded-full bg-black/50 border border-white/10 flex items-center justify-center">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400/80"></span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span>5G</span>
+                  <div class="w-4 h-2.5 rounded-[3px] border border-white/60 p-[1px]">
+                    <div class="w-full h-full bg-white rounded-[1px]"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- App Header inside Simulator -->
+              <div class="flex items-center justify-between mb-6">
+                <div>
+                  <div class="flex items-center gap-1.5 text-white font-display font-semibold text-base">
+                    <svg class="w-3.5 h-3.5 text-sky-300" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                    </svg>
+                    <span id="sim-city">Indore, IN</span>
+                  </div>
+                  <p id="sim-updated" class="text-[11px] text-sky-200/70 mt-0.5">Synced via WorkManager &bull; Just now</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-400/15 border border-emerald-400/30 text-[10px] font-mono text-emerald-300">
+                  AD-FREE
+                </span>
+              </div>
+
+              <!-- Central Hero Temperature & Dynamic Weather SVG -->
+              <div class="flex items-center justify-between my-4 px-1">
+                <div>
+                  <div id="sim-temp" class="font-display font-extrabold text-6xl tracking-tighter text-white leading-none">
+                    29°
+                  </div>
+                  <div id="sim-condition" class="font-display font-semibold text-base text-sky-200 mt-2">
+                    Clear &amp; Crisp
+                  </div>
+                  <div id="sim-hilo" class="text-xs text-slate-300/80 mt-0.5">
+                    H: 31° &bull; L: 18° &bull; Feels 28°
+                  </div>
+                </div>
+
+                <!-- Dynamic Animated Weather Icon Container -->
+                <div id="sim-icon-box" class="w-24 h-24 rounded-3xl liquid-glass flex items-center justify-center shadow-lg">
+                  <!-- Injected by JS -->
+                </div>
+              </div>
+
+              <!-- Frosted Telemetry Mini-Grid -->
+              <div class="grid grid-cols-3 gap-2.5 mt-6">
+                <div class="rounded-2xl bg-white/[0.06] border border-white/10 p-3 backdrop-blur-md">
+                  <span class="text-[10px] uppercase tracking-wider text-slate-400 block">Wind</span>
+                  <span id="sim-wind" class="font-display font-bold text-sm text-white mt-1 block">12 km/h</span>
+                </div>
+                <div class="rounded-2xl bg-white/[0.06] border border-white/10 p-3 backdrop-blur-md">
+                  <span class="text-[10px] uppercase tracking-wider text-slate-400 block">Humidity</span>
+                  <span id="sim-humidity" class="font-display font-bold text-sm text-white mt-1 block">42%</span>
+                </div>
+                <div class="rounded-2xl bg-white/[0.06] border border-white/10 p-3 backdrop-blur-md">
+                  <span class="text-[10px] uppercase tracking-wider text-slate-400 block">AQI</span>
+                  <span id="sim-aqi" class="font-display font-bold text-sm text-emerald-300 mt-1 block">34 Good</span>
+                </div>
+              </div>
+
+              <!-- Hourly Strip Preview -->
+              <div class="mt-4 rounded-2xl bg-white/[0.04] border border-white/10 p-3.5">
+                <div class="flex items-center justify-between text-[11px] text-slate-400 mb-2.5">
+                  <span class="font-medium text-slate-300">Hourly Forecast</span>
+                  <span class="font-mono text-[10px] text-sky-300">Sky.kt</span>
+                </div>
+                <div id="sim-hourly" class="grid grid-cols-4 gap-2 text-center">
+                  <!-- Populated dynamically -->
+                </div>
+              </div>
+
+              <!-- Android Gesture Pill -->
+              <div class="mt-5 flex justify-center">
+                <div class="w-24 h-1 rounded-full bg-white/30"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. EMBEDDED PROMO VIDEO SECTION ("Pure Weather. Zero Ads.") -->
+    <section id="promo-film" class="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+      <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+        <span class="inline-block font-mono text-xs uppercase tracking-widest text-sky-400 mb-3">Official App Showcase</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
+          Pure Weather. Zero Ads.
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-3">
+          See Skye in action — fluid 120Hz Jetpack Compose transitions, translucent glass layers, and instant forecast loading without a single banner ad.
+        </p>
+      </div>
+
+      <!-- Frosted Glass Cinema Player Frame -->
+      <div class="liquid-glass-elevated rounded-[2rem] p-3 sm:p-5 relative overflow-hidden">
+        <!-- Window Top Chrome -->
+        <div class="flex items-center justify-between px-3 pb-3 mb-2 border-b border-white/10">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-rose-400/70"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-400/70"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-400/70"></span>
+            <span class="ml-2 font-mono text-xs text-slate-400">Skye Promo Film</span>
+          </div>
+        </div>
+
+        <!-- Video Container -->
+        <div class="relative aspect-video w-full rounded-2xl overflow-hidden bg-[#050811] border border-white/10 shadow-inner">
+          <video 
+            id="skye-promo-video" 
+            class="w-full h-full object-cover" 
+            controls 
+            playsinline 
+            preload="metadata" 
+            poster="" 
+            src="video_1.mp4">
+            Your browser does not support the HTML5 video tag.
+          </video>
+
+          <!-- Fallback overlay (shown if the video fails to load) -->
+          <div id="video-fallback-overlay" class="hidden absolute inset-0 bg-gradient-to-br from-[#080d1c]/95 via-[#0b1328]/95 to-[#060913]/95 backdrop-blur-xl flex flex-col items-center justify-center p-6 text-center">
+            <div class="w-16 h-16 rounded-2xl liquid-glass flex items-center justify-center mb-4 text-sky-400 shadow-lg">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg sm:text-xl text-white">Promo film unavailable</h3>
+            <p class="text-xs sm:text-sm text-slate-300 max-w-md mt-2 leading-relaxed">The video couldn&rsquo;t load right now. Try refreshing, or grab the APK below.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. "BEFORE VS. AFTER" COMPARISON SECTION -->
+    <section id="why-skye" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+      <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+        <span class="inline-block font-mono text-xs uppercase tracking-widest text-indigo-400 mb-3">The Difference</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
+          Why settle for ad-bloated weather?
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-3">
+          Most stock and Play Store weather apps monetize your glance at the forecast. Skye puts calm, liquid-glass design first.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <!-- BEFORE: Typical Bloated Weather Apps -->
+        <div class="liquid-glass-card rounded-3xl p-6 sm:p-8 border-rose-500/20 relative overflow-hidden">
+          <div class="flex items-center justify-between mb-6">
+            <span class="px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 font-mono text-xs font-medium">
+              BEFORE &bull; TYPICAL WEATHER APPS
+            </span>
+            <span class="text-rose-400/80 text-xs font-mono">Bloated &amp; Noisy</span>
+          </div>
+
+          <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-200 mb-6">
+            Cluttered interfaces built around ad impressions
+          </h3>
+
+          <ul class="space-y-4 text-sm sm:text-base text-slate-400">
+            <li class="flex items-start gap-3.5">
+              <span class="mt-0.5 w-6 h-6 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-400 flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+              </span>
+              <span><strong class="text-slate-200 font-medium">Intrusive Banner &amp; Video Ads:</strong> Full-screen popups blocking the temperature when you're walking out the door.</span>
+            </li>
+            <li class="flex items-start gap-3.5">
+              <span class="mt-0.5 w-6 h-6 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-400 flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+              </span>
+              <span><strong class="text-slate-200 font-medium">Heavy Background Tracking:</strong> Third-party ad SDKs harvesting location history and draining battery.</span>
+            </li>
+            <li class="flex items-start gap-3.5">
+              <span class="mt-0.5 w-6 h-6 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-400 flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+              </span>
+              <span><strong class="text-slate-200 font-medium">Sluggish WebView Feeds:</strong> Laggy scrolling, clickbait news articles, and slow startup spinners.</span>
+            </li>
+            <li class="flex items-start gap-3.5">
+              <span class="mt-0.5 w-6 h-6 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-400 flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+              </span>
+              <span><strong class="text-slate-200 font-medium">Paywalled Basic Features:</strong> Subscriptions just to remove ads or unlock clean home screen widgets.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- AFTER: Skye Native Kotlin App -->
+        <div class="liquid-glass-elevated rounded-3xl p-6 sm:p-8 border-sky-400/30 relative overflow-hidden">
+          <!-- Subtle top-right glow -->
+          <div class="absolute -top-20 -right-20 w-48 h-48 rounded-full bg-sky-400/15 blur-3xl pointer-events-none"></div>
+
+          <div class="flex items-center justify-between mb-6">
+            <span class="px-3 py-1 rounded-full bg-sky-400/15 border border-sky-400/35 text-sky-300 font-mono text-xs font-semibold">
+              AFTER &bull; SKYE FOR ANDROID
+            </span>
+            <span class="text-emerald-300 text-xs font-mono">Pure &amp; Native</span>
+          </div>
+
+          <h3 class="font-display font-bold text-xl sm:text-2xl text-white mb-6">
+            A calm, liquid-glass window into the sky
+          </h3>
+
+          <ul class="space-y-4 text-sm sm:text-base text-slate-300">
+            <li class="flex items-start gap-3.5">
+              <span class="mt-0.5 w-6 h-6 rounded-full bg-emerald-400/15 border border-emerald-400/35 text-emerald-300 flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <span><strong class="text-white font-semibold">0 Ads, Forever:</strong> Not a single banner, interstitial, or sponsored card anywhere in the app or widgets.</span>
+            </li>
+            <li class="flex items-start gap-3.5">
+              <span class="mt-0.5 w-6 h-6 rounded-full bg-emerald-400/15 border border-emerald-400/35 text-emerald-300 flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <span><strong class="text-white font-semibold">0 Trackers &amp; No Sign-Up:</strong> Zero analytics SDKs. Location stays on-device solely to fetch your forecast.</span>
+            </li>
+            <li class="flex items-start gap-3.5">
+              <span class="mt-0.5 w-6 h-6 rounded-full bg-emerald-400/15 border border-emerald-400/35 text-emerald-300 flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <span><strong class="text-white font-semibold">120Hz Jetpack Compose Fluidity:</strong> Hardware-accelerated frosted glass surfaces and silky animations.</span>
+            </li>
+            <li class="flex items-start gap-3.5">
+              <span class="mt-0.5 w-6 h-6 rounded-full bg-emerald-400/15 border border-emerald-400/35 text-emerald-300 flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <span><strong class="text-white font-semibold">Featherweight Footprint:</strong> Instant DataStore startup and battery-sipping WorkManager background sync.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BENTO ARCHITECTURE & FEATURES GRID -->
+    <section id="features" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+      <div id="architecture" class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+        <span class="inline-block font-mono text-xs uppercase tracking-widest text-sky-400 mb-3">Native Kotlin Architecture</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
+          Engineered cleanly from the ground up
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-3">
+          Every layer of <code class="text-sky-300 font-mono text-xs">com.kanishk.skye</code> is crafted with modern Android Jetpack libraries for speed, clarity, and reliability.
+        </p>
+      </div>
+
+      <!-- Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-6 gap-5 sm:gap-6">
+        
+        <!-- Card 1: Liquid-Glass UI (MainActivity.kt) - Span 3 -->
+        <div class="md:col-span-3 liquid-glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-sky-400/15 border border-sky-400/30 flex items-center justify-center text-sky-300">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 font-mono text-xs text-sky-300">
+                MainActivity.kt
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white mb-2.5">
+              Liquid-Glass UI
+            </h3>
+            <p class="text-sm text-slate-300/85 leading-relaxed">
+              Translucent frosted layers, dynamic weather-reactive atmospheric gradients, edge-to-edge rendering, and distraction-free geometric typography built in Jetpack Compose.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center gap-2 text-xs font-mono text-slate-400">
+            <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+            <span>Edge-to-Edge Compose Canvas</span>
+          </div>
+        </div>
+
+        <!-- Card 2: Jetpack Glance Home Screen Widgets (Widget.kt) - Span 3 -->
+        <div class="md:col-span-3 liquid-glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-indigo-400/15 border border-indigo-400/30 flex items-center justify-center text-indigo-300">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM14 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zM14 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z"/>
+                </svg>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 font-mono text-xs text-indigo-300">
+                Widget.kt
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white mb-2.5">
+              Jetpack Glance Home Screen Widgets
+            </h3>
+            <p class="text-sm text-slate-300/85 leading-relaxed">
+              Native Android home screen widgets configured via <code class="text-indigo-200 font-mono text-xs">sky_widget_info.xml</code> that bring real-time temperature and conditions straight to your launcher with zero bloat.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center gap-2 text-xs font-mono text-slate-400">
+            <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+            <span>GlanceAppWidget &bull; sky_widget_info.xml</span>
+          </div>
+        </div>
+
+        <!-- Card 3: Smart Background Sync (Work.kt) - Span 2 -->
+        <div class="md:col-span-2 liquid-glass-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-11 h-11 rounded-2xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-300">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                </svg>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/10 font-mono text-[11px] text-amber-300">
+                Work.kt
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white mb-2">
+              Smart Background Sync
+            </h3>
+            <p class="text-sm text-slate-300/85 leading-relaxed">
+              Battery-friendly periodic weather updates powered by Android WorkManager so forecasts and widgets stay fresh automatically.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-white/10 text-[11px] font-mono text-slate-400">
+            CoroutineWorker &bull; Doze-Safe
+          </div>
+        </div>
+
+        <!-- Card 4: Instant Offline Persistence (Store.kt) - Span 2 -->
+        <div class="md:col-span-2 liquid-glass-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-11 h-11 rounded-2xl bg-emerald-400/15 border border-emerald-400/30 flex items-center justify-center text-emerald-300">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/>
+                </svg>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/10 font-mono text-[11px] text-emerald-300">
+                Store.kt
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white mb-2">
+              Instant Offline Persistence
+            </h3>
+            <p class="text-sm text-slate-300/85 leading-relaxed">
+              Local Jetpack DataStore caching ensures your last fetched forecast renders instantaneously on launch without waiting on network spinners.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-white/10 text-[11px] font-mono text-slate-400">
+            Preferences DataStore &bull; Zero Latency
+          </div>
+        </div>
+
+        <!-- Card 5: Live Weather Engine (Sky.kt & Models.kt) - Span 2 -->
+        <div class="md:col-span-2 liquid-glass-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-11 h-11 rounded-2xl bg-cyan-400/15 border border-cyan-400/30 flex items-center justify-center text-cyan-300">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+                </svg>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/10 font-mono text-[11px] text-cyan-300">
+                Sky.kt &bull; Models.kt
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white mb-2">
+              Live Weather Engine
+            </h3>
+            <p class="text-sm text-slate-300/85 leading-relaxed">
+              Clean, strongly-typed meteorological telemetry — temperature, wind speed, humidity, air quality, and hourly/daily breakdowns.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-white/10 text-[11px] font-mono text-slate-400">
+            Immutable Kotlin Data Models
+          </div>
+        </div>
+
+        <!-- Card 6: Privacy-First & Open Architecture - Span 6 -->
+        <div class="md:col-span-6 liquid-glass-card rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="flex items-start gap-4 sm:gap-5 max-w-3xl">
+            <div class="w-12 h-12 rounded-2xl bg-violet-400/15 border border-violet-400/30 flex items-center justify-center text-violet-300 shrink-0 mt-1">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-xl text-white mb-1.5">
+                Privacy-First &amp; Open Architecture
+              </h3>
+              <p class="text-sm sm:text-base text-slate-300/85 leading-relaxed">
+                Built purely with Kotlin, Coroutines, Jetpack Compose, and Google Play Services Location — zero ad SDKs, zero third-party analytics bloat, and no account sign-up required.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <span class="px-3 py-1.5 rounded-xl bg-white/[0.05] border border-white/10 font-mono text-xs text-slate-200">Kotlin</span>
+            <span class="px-3 py-1.5 rounded-xl bg-white/[0.05] border border-white/10 font-mono text-xs text-slate-200">Coroutines</span>
+            <span class="px-3 py-1.5 rounded-xl bg-white/[0.05] border border-white/10 font-mono text-xs text-slate-200">Jetpack Compose</span>
+            <span class="px-3 py-1.5 rounded-xl bg-white/[0.05] border border-white/10 font-mono text-xs text-slate-200">Play Location</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. DIRECT APK DOWNLOAD -->
+    <section id="download" class="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+      <div class="liquid-glass-elevated rounded-[2.25rem] p-7 sm:p-12 relative overflow-hidden">
+        <!-- Ambient inner highlights -->
+        <div class="absolute -top-28 -left-28 w-72 h-72 rounded-full bg-sky-400/15 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-28 -right-28 w-72 h-72 rounded-full bg-indigo-500/20 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-400/15 border border-sky-400/30 text-sky-300 font-mono text-xs">
+              <span>Direct Release Build &bull; v1.0</span>
+            </div>
+
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight">
+              Get Skye on your Android device today.
+            </h2>
+
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+              Install the signed release APK directly. No Play Store clutter, no trackers, and instant access to home screen weather widgets.
+            </p>
+
+            <!-- Technical Metadata Pills -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-1">
+              <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-3">
+                <span class="text-[11px] text-slate-400 block">Package ID</span>
+                <span class="font-mono text-xs text-sky-200 font-medium mt-0.5 block">com.kanishk.skye</span>
+              </div>
+              <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-3">
+                <span class="text-[11px] text-slate-400 block">Compatibility</span>
+                <span class="font-mono text-xs text-white font-medium mt-0.5 block">Android 8.0+ (API 26)</span>
+              </div>
+              <div class="col-span-2 sm:col-span-1 rounded-2xl bg-white/[0.04] border border-white/10 p-3">
+                <span class="text-[11px] text-slate-400 block">Build Stack</span>
+                <span class="font-mono text-xs text-emerald-300 font-medium mt-0.5 block">Kotlin &bull; Compose</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Download Action Box -->
+          <div class="lg:col-span-5 flex flex-col items-stretch gap-3.5 liquid-glass rounded-3xl p-6">
+            <div class="flex items-center justify-between text-xs text-slate-300 pb-2 border-b border-white/10">
+              <span class="font-mono">File: <strong class="text-white">Skye.apk</strong></span>
+              <span class="px-2 py-0.5 rounded bg-sky-400/15 text-sky-300 font-mono text-[10px]">v1.0</span>
+            </div>
+
+            <a href="Skye.apk" download="Skye.apk" onclick="handleApkClick(event)" class="btn-liquid-primary text-slate-950 font-display font-bold text-base py-4 px-6 rounded-2xl flex items-center justify-center gap-3 text-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
+              </svg>
+              <span>Download Skye.apk</span>
+            </a>
+
+            <p class="text-[11px] text-slate-400 text-center leading-relaxed mt-1">
+              Enable <em>"Install from unknown sources"</em> in Android settings if prompted when sideloading.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. FOOTER -->
+  <footer class="relative z-10 border-t border-white/10 mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+      <div class="flex items-center gap-3">
+        <span class="font-display font-bold text-white">Skye</span>
+        <span class="text-slate-600">&bull;</span>
+        <span class="font-mono text-xs text-slate-400">com.kanishk.skye</span>
+      </div>
+
+      <p class="text-center text-xs sm:text-sm text-slate-400">
+        Built by <a href="https://github.com/Kanishk442" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:text-sky-200 font-semibold underline decoration-sky-400/40 underline-offset-4">Kanishk Tomar (Kanishk442)</a> with Kotlin &amp; Jetpack Compose.
+      </p>
+
+      <div class="flex items-center gap-4 text-xs">
+        <a href="https://github.com/Kanishk442" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification (Non-blocking replacement for alert) -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm liquid-glass-elevated rounded-2xl p-4 border-sky-400/30 shadow-2xl transition-all duration-300">
+    <div class="flex items-start gap-3">
+      <div class="w-8 h-8 rounded-xl bg-sky-400/20 text-sky-300 flex items-center justify-center shrink-0 mt-0.5">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
+        </svg>
+      </div>
+      <div class="text-xs">
+        <p class="font-display font-bold text-white text-sm">Downloading Skye.apk (v1.0)</p>
+        <p class="text-slate-300 mt-1 leading-relaxed">
+          Your download should start shortly. If Android blocks it, allow &ldquo;Install from unknown sources&rdquo; for your browser.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Scripts -->
+  <script>
+    // 1. Mobile Navigation Drawer Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    mobileNavLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // 2. Interactive Weather Preview Simulator Data & State Switcher
+    const weatherStates = {
+      clear: {
+        city: 'Indore, IN',
+        updated: 'Synced via WorkManager • Just now',
+        temp: '29°',
+        condition: 'Clear & Crisp',
+        hilo: 'H: 31° • L: 18° • Feels 28°',
+        wind: '12 km/h',
+        humidity: '42%',
+        aqi: '34 Good',
+        aqiColor: 'text-emerald-300',
+        screenGradient: 'from-sky-500/30 via-indigo-950/60 to-[#070b16]',
+        orbPrimary: 'bg-sky-500/20',
+        orbSecondary: 'bg-indigo-500/20',
+        orbAccent: 'bg-amber-400/15',
+        iconSvg: `
+          <svg class="w-14 h-14" viewBox="0 0 64 64" fill="none">
+            <defs>
+              <linearGradient id="simSun" x1="16" y1="16" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FDE047"/>
+                <stop offset="1" stop-color="#F59E0B"/>
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="14" fill="url(#simSun)"/>
+            <circle cx="32" cy="32" r="20" stroke="#FBBF24" stroke-opacity="0.4" stroke-width="2" stroke-dasharray="4 4"/>
+          </svg>
+        `,
+        hourly: [
+          { time: 'Now', temp: '29°', icon: '☀️' },
+          { time: '14:00', temp: '31°', icon: '☀️' },
+          { time: '17:00', temp: '27°', icon: '🌤️' },
+          { time: '20:00', temp: '22°', icon: '🌙' }
+        ]
+      },
+      cloudy: {
+        city: 'Bengaluru, IN',
+        updated: 'Cached via DataStore • Instant',
+        temp: '24°',
+        condition: 'Partly Cloudy',
+        hilo: 'H: 26° • L: 17° • Feels 24°',
+        wind: '16 km/h',
+        humidity: '61%',
+        aqi: '28 Good',
+        aqiColor: 'text-emerald-300',
+        screenGradient: 'from-slate-400/25 via-sky-950/65 to-[#070b16]',
+        orbPrimary: 'bg-sky-400/15',
+        orbSecondary: 'bg-slate-400/20',
+        orbAccent: 'bg-indigo-400/10',
+        iconSvg: `
+          <svg class="w-14 h-14" viewBox="0 0 64 64" fill="none">
+            <circle cx="38" cy="24" r="10" fill="#FBBF24" fill-opacity="0.9"/>
+            <path d="M20 46H44C49.5228 46 54 41.5228 54 36C54 30.7836 50.0074 26.4995 44.9144 26.0407C43.3971 19.7498 37.7327 15.0909 30.9697 15.0909C23.2045 15.0909 16.8623 21.2316 16.5569 28.9202C13.0196 30.2722 10.3636 33.713 10.3636 37.7576C10.3636 42.3098 14.4772 46 20 46Z" fill="white" fill-opacity="0.85"/>
+          </svg>
+        `,
+        hourly: [
+          { time: 'Now', temp: '24°', icon: '⛅' },
+          { time: '14:00', temp: '25°', icon: '☁️' },
+          { time: '17:00', temp: '23°', icon: '⛅' },
+          { time: '20:00', temp: '19°', icon: '☁️' }
+        ]
+      },
+      rain: {
+        city: 'Mumbai, IN',
+        updated: 'Synced via WorkManager • 2m ago',
+        temp: '25°',
+        condition: 'Monsoon Showers',
+        hilo: 'H: 27° • L: 23° • Feels 26°',
+        wind: '24 km/h',
+        humidity: '86%',
+        aqi: '22 Good',
+        aqiColor: 'text-sky-300',
+        screenGradient: 'from-cyan-500/25 via-blue-950/75 to-[#060913]',
+        orbPrimary: 'bg-cyan-500/20',
+        orbSecondary: 'bg-blue-600/25',
+        orbAccent: 'bg-sky-400/10',
+        iconSvg: `
+          <svg class="w-14 h-14" viewBox="0 0 64 64" fill="none">
+            <path d="M20 40H44C49.5228 40 54 35.5228 54 30C54 24.7836 50.0074 20.4995 44.9144 20.0407C43.3971 13.7498 37.7327 9.09091 30.9697 9.09091C23.2045 9.09091 16.8623 15.2316 16.5569 22.9202C13.0196 24.2722 10.3636 27.713 10.3636 31.7576C10.3636 36.3098 14.4772 40 20 40Z" fill="#BAE6FD" fill-opacity="0.85"/>
+            <line x1="23" y1="45" x2="20" y2="53" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="33" y1="45" x2="30" y2="53" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="43" y1="45" x2="40" y2="53" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        `,
+        hourly: [
+          { time: 'Now', temp: '25°', icon: '🌧️' },
+          { time: '14:00', temp: '25°', icon: '⛈️' },
+          { time: '17:00', temp: '24°', icon: '🌧️' },
+          { time: '20:00', temp: '23°', icon: '🌦️' }
+        ]
+      },
+      night: {
+        city: 'New Delhi, IN',
+        updated: 'Synced via WorkManager • Just now',
+        temp: '17°',
+        condition: 'Clear Starlight',
+        hilo: 'H: 26° • L: 14° • Feels 16°',
+        wind: '8 km/h',
+        humidity: '48%',
+        aqi: '46 Fair',
+        aqiColor: 'text-indigo-300',
+        screenGradient: 'from-indigo-600/30 via-slate-950/80 to-[#050711]',
+        orbPrimary: 'bg-indigo-500/25',
+        orbSecondary: 'bg-violet-600/20',
+        orbAccent: 'bg-sky-500/10',
+        iconSvg: `
+          <svg class="w-14 h-14" viewBox="0 0 64 64" fill="none">
+            <path d="M42.5 39.5C34.4919 39.5 28 33.0081 28 25C28 20.525 30.0273 16.5236 33.214 13.861C24.7166 14.5139 18 21.6152 18 30.2857C18 39.3932 25.3834 46.7766 34.4909 46.7766C41.8021 46.7766 48.0017 42.0189 50.1687 35.437C47.9212 37.9437 45.3679 39.5 42.5 39.5Z" fill="#C7D2FE"/>
+            <circle cx="45" cy="18" r="1.8" fill="#E0E7FF"/>
+            <circle cx="51" cy="25" r="1.2" fill="#E0E7FF" fill-opacity="0.7"/>
+          </svg>
+        `,
+        hourly: [
+          { time: 'Now', temp: '17°', icon: '🌙' },
+          { time: '00:00', temp: '16°', icon: '✨' },
+          { time: '03:00', temp: '15°', icon: '🌙' },
+          { time: '06:00', temp: '14°', icon: '🌅' }
+        ]
+      }
+    };
+
+    function setWeatherMood(moodKey) {
+      const state = weatherStates[moodKey];
+      if (!state) return;
+
+      // Update active pill button styling
+      document.querySelectorAll('.mood-tab').forEach(btn => {
+        btn.classList.remove('bg-white/15', 'text-white', 'shadow-sm');
+        btn.classList.add('text-slate-400');
+      });
+      const activeBtn = document.getElementById(`mood-btn-${moodKey}`);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-white/15', 'text-white', 'shadow-sm');
+        activeBtn.classList.remove('text-slate-400');
+      }
+
+      // Update simulator telemetry
+      document.getElementById('sim-city').textContent = state.city;
+      document.getElementById('sim-updated').textContent = state.updated;
+      document.getElementById('sim-temp').textContent = state.temp;
+      document.getElementById('sim-condition').textContent = state.condition;
+      document.getElementById('sim-hilo').textContent = state.hilo;
+      document.getElementById('sim-wind').textContent = state.wind;
+      document.getElementById('sim-humidity').textContent = state.humidity;
+
+      const aqiEl = document.getElementById('sim-aqi');
+      aqiEl.textContent = state.aqi;
+      aqiEl.className = `font-display font-bold text-sm mt-1 block ${state.aqiColor}`;
+
+      // Update icon SVG
+      document.getElementById('sim-icon-box').innerHTML = state.iconSvg;
+
+      // Update hourly forecast cards
+      const hourlyContainer = document.getElementById('sim-hourly');
+      hourlyContainer.innerHTML = state.hourly.map(slot => `
+        <div class="rounded-xl bg-white/[0.04] py-2 px-1 border border-white/5">
+          <span class="text-[10px] text-slate-400 block">${slot.time}</span>
+          <span class="text-sm my-1 block">${slot.icon}</span>
+          <span class="font-display font-bold text-xs text-white block">${slot.temp}</span>
+        </div>
+      `).join('');
+
+      // Update phone screen gradient
+      const screen = document.getElementById('phone-screen');
+      screen.className = `relative rounded-[2.1rem] overflow-hidden p-5 transition-all duration-700 bg-gradient-to-b ${state.screenGradient} border border-white/15`;
+
+      // Subtle atmospheric orb shift
+      const orbPrimary = document.getElementById('orb-primary');
+      const orbSecondary = document.getElementById('orb-secondary');
+      const orbAccent = document.getElementById('orb-accent');
+      orbPrimary.className = `absolute -top-32 -left-24 w-[28rem] h-[28rem] sm:w-[38rem] sm:h-[38rem] rounded-full ${state.orbPrimary} blur-[120px] animate-float-slow transition-colors duration-1000`;
+      orbSecondary.className = `absolute top-1/3 -right-32 w-[26rem] h-[26rem] sm:w-[36rem] sm:h-[36rem] rounded-full ${state.orbSecondary} blur-[130px] animate-float-reverse transition-colors duration-1000`;
+      orbAccent.className = `absolute bottom-0 left-1/4 w-[24rem] h-[24rem] sm:w-[32rem] sm:h-[32rem] rounded-full ${state.orbAccent} blur-[120px] animate-pulse-glow transition-colors duration-1000`;
+    }
+
+    // Initialize default Clear Sky mood on load
+    setWeatherMood('clear');
+
+    // 3. Video fallback
+    const promoVideo = document.getElementById('skye-promo-video');
+    const videoFallback = document.getElementById('video-fallback-overlay');
+
+    promoVideo.addEventListener('error', () => {
+      videoFallback.classList.remove('hidden');
+    });
+
+    // 4. APK Download Toast Feedback
+    let toastTimeout;
+    function handleApkClick() {
+      const toast = document.getElementById('toast-banner');
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 6500);
+    }
+  </script>
 </body>
 </html>
